@@ -1,11 +1,15 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, Check, Copy, Globe, HandHeart, Landmark, Phone } from 'lucide-react'
+import { ArrowRight, Check, Copy, Globe, HandHeart, Landmark, MessageSquareText } from 'lucide-react'
 
 const DONATION_URL = 'https://www.helloasso.com/associations/ta3alamawa3alama/collectes/maison-etudiante'
 const PROMISE_TEL = '+33783193320'
 const PROMISE_TEL_DISPLAY = '07 83 19 33 20'
+// SMS pré-rempli ; « ?&body= » fonctionne à la fois sur iPhone et Android
+const PROMISE_SMS = `sms:${PROMISE_TEL}?&body=${encodeURIComponent(
+  'Bonjour, je souhaite faire une promesse de don pour l\'Escale.\nNom :\nPrénom :\nMontant :',
+)}`
 
 // Coordonnées bancaires de l'association (virement SEPA)
 const RIB = [
@@ -94,13 +98,15 @@ export function WaysToGive() {
             <HandHeart className="h-4 w-4" aria-hidden /> Promesse de don
           </p>
           <h2 className="mt-2 font-sans text-xl font-semibold text-[#fffdd1]">Vous souhaitez donner plus tard ?</h2>
-          <p className="mt-1 font-sans text-sm text-[#fffdd1]/75">Appelez-nous ou envoyez un SMS pour enregistrer votre promesse.</p>
+          <p className="mt-1 font-sans text-sm text-[#fffdd1]/75">
+            Envoyez-nous un SMS en précisant vos <strong className="font-semibold text-[#fffdd1]">nom, prénom et le montant</strong> que vous souhaitez donner.
+          </p>
           <a
-            href={`tel:${PROMISE_TEL}`}
+            href={PROMISE_SMS}
             className="mt-4 inline-flex w-full items-center justify-center gap-3 rounded-full border border-[#e5c77c]/70 bg-[#e5c77c]/15 px-6 py-3.5 font-sans text-xl font-semibold tabular-nums text-[#fffdd1] transition-colors duration-300 hover:bg-[#e5c77c]/25"
           >
-            <Phone className="h-5 w-5 text-[#e5c77c]" aria-hidden />
-            {PROMISE_TEL_DISPLAY}
+            <MessageSquareText className="h-5 w-5 text-[#e5c77c]" aria-hidden />
+            SMS au {PROMISE_TEL_DISPLAY}
           </a>
         </div>
       </div>
