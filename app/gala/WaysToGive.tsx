@@ -78,6 +78,7 @@ export function WaysToGive() {
             <Globe className="h-4 w-4" aria-hidden /> En ligne · HelloAsso
           </p>
           <h2 className="mt-2 font-sans text-xl font-semibold text-[#fffdd1]">Par carte, en quelques clics</h2>
+          <p className="mt-1 font-sans text-sm text-[#fffdd1]/75">Pour tous les montants.</p>
           <a
             href={DONATION_URL}
             target="_blank"
@@ -98,7 +99,10 @@ export function WaysToGive() {
             <HandHeart className="h-4 w-4" aria-hidden /> Promesse de don
           </p>
           <h2 className="mt-2 font-sans text-xl font-semibold text-[#fffdd1]">Vous souhaitez donner plus tard ?</h2>
-          <p className="mt-1 font-sans text-sm text-[#fffdd1]/75">
+          <span className="mt-2 inline-flex items-center rounded-full border border-[#e5c77c]/60 bg-[#e5c77c]/15 px-3 py-1 font-sans text-xs font-semibold text-[#fffdd1]">
+            Réservé aux dons de plus de 10&nbsp;000&nbsp;€
+          </span>
+          <p className="mt-2 font-sans text-sm text-[#fffdd1]/75">
             Envoyez-nous un SMS en précisant vos <strong className="font-semibold text-[#fffdd1]">nom, prénom et le montant</strong> que vous souhaitez donner.
           </p>
           <a
@@ -119,6 +123,9 @@ export function WaysToGive() {
           </p>
           <CopyButton text={ALL} label="toutes les coordonnées">Tout copier</CopyButton>
         </div>
+        <span className="mt-3 inline-flex items-center rounded-full border border-[#e5c77c]/60 bg-[#e5c77c]/15 px-3 py-1 font-sans text-xs font-semibold text-[#fffdd1]">
+          Réservé aux dons de plus de 10&nbsp;000&nbsp;€
+        </span>
         <dl className="mt-3 divide-y divide-[#fffdd1]/10">
           {RIB.map((r) => (
             <div key={r.key} className="flex items-center justify-between gap-3 py-2.5">
