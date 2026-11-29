@@ -1,7 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { Banknote, Check, Copy, CreditCard, Landmark } from 'lucide-react'
+import { ArrowRight, Check, Copy, Globe, HandHeart, Landmark, Phone } from 'lucide-react'
+
+const DONATION_URL = 'https://www.helloasso.com/associations/ta3alamawa3alama/collectes/maison-etudiante'
+const PROMISE_TEL = '+33783193320'
+const PROMISE_TEL_DISPLAY = '07 83 19 33 20'
 
 // Coordonnées bancaires de l'association (virement SEPA)
 const RIB = [
@@ -57,53 +61,61 @@ function CopyButton({ text, label, children }: { text: string; label: string; ch
   )
 }
 
-const card = 'rounded-3xl border border-[#fffdd1]/15 bg-[#391457]/50 p-5 text-left backdrop-blur-md sm:p-6'
+const card = 'rounded-3xl border border-[#fffdd1]/20 bg-[#391457]/55 p-5 text-left backdrop-blur-md sm:p-6'
+const eyebrow = 'flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-[#e9c6e6]'
 
 export function WaysToGive() {
   return (
-    <section id="donner" aria-labelledby="donner-titre" className="mx-auto mt-14 w-full max-w-5xl scroll-mt-6">
-      <h2 id="donner-titre" className="text-center font-serif text-3xl italic text-[#fffdd1] sm:text-4xl">
-        Toutes les façons de donner
-      </h2>
-      <p className="mt-2 text-center font-sans text-sm text-[#fffdd1]/70">
-        En ligne, par carte sur place, en espèces ou par virement.
-      </p>
-
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        <div className={card}>
-          <CreditCard className="h-7 w-7 text-[#e9c6e6]" aria-hidden />
-          <h3 className="mt-3 font-sans text-lg font-semibold text-[#fffdd1]">Carte bancaire sur place</h3>
-          <p className="mt-1 font-sans text-sm text-[#fffdd1]/75">
-            Pendant le gala, un membre de l&apos;équipe passe avec un terminal de paiement : sans contact ou avec code.
+    <section id="donner" aria-label="Les façons de donner" className="grid gap-4 md:grid-cols-2">
+      <div className="flex flex-col gap-4">
+        {/* 1. En ligne */}
+        <div className="rounded-3xl border border-[#fffdd1]/30 bg-gradient-to-br from-[#fffdd1]/[0.14] to-[#391457]/40 p-5 text-left shadow-[0_20px_60px_-25px_rgba(255,253,209,0.35)] backdrop-blur-md sm:p-6">
+          <p className={eyebrow}>
+            <Globe className="h-4 w-4" aria-hidden /> En ligne · HelloAsso
+          </p>
+          <h2 className="mt-2 font-sans text-xl font-semibold text-[#fffdd1]">Par carte, en quelques clics</h2>
+          <a
+            href={DONATION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-4 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#fffdd1] px-7 py-4 font-sans text-base font-semibold text-[#391457] shadow-[0_0_30px_rgba(255,253,209,0.25)] transition-[box-shadow,transform] duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_40px_rgba(255,253,209,0.4)] sm:text-lg"
+          >
+            Donner sur HelloAsso
+            <ArrowRight className="h-5 w-5 transition-transform duration-500 ease-out group-hover:translate-x-1" aria-hidden />
+          </a>
+          <p className="mt-3 font-sans text-sm text-[#fffdd1]/75">
+            Reçu fiscal automatique. Un don de 100&nbsp;€ vous revient à 34&nbsp;€ après réduction d&apos;impôt.
           </p>
         </div>
 
+        {/* 2. Promesse de don */}
         <div className={card}>
-          <Banknote className="h-7 w-7 text-[#e9c6e6]" aria-hidden />
-          <h3 className="mt-3 font-sans text-lg font-semibold text-[#fffdd1]">Espèces</h3>
-          <p className="mt-1 font-sans text-sm text-[#fffdd1]/75">
-            À remettre à l&apos;équipe pendant la soirée. Laissez vos coordonnées si vous souhaitez un reçu fiscal.
+          <p className={eyebrow}>
+            <HandHeart className="h-4 w-4" aria-hidden /> Promesse de don
           </p>
-        </div>
-
-        <div className={card}>
-          <Landmark className="h-7 w-7 text-[#e9c6e6]" aria-hidden />
-          <h3 className="mt-3 font-sans text-lg font-semibold text-[#fffdd1]">Virement bancaire</h3>
-          <p className="mt-1 font-sans text-sm text-[#fffdd1]/75">
-            Copiez chaque information ci-dessous puis collez-la dans votre application bancaire.
-          </p>
+          <h2 className="mt-2 font-sans text-xl font-semibold text-[#fffdd1]">Vous souhaitez donner plus tard ?</h2>
+          <p className="mt-1 font-sans text-sm text-[#fffdd1]/75">Appelez-nous ou envoyez un SMS pour enregistrer votre promesse.</p>
+          <a
+            href={`tel:${PROMISE_TEL}`}
+            className="mt-4 inline-flex w-full items-center justify-center gap-3 rounded-full border border-[#e5c77c]/70 bg-[#e5c77c]/15 px-6 py-3.5 font-sans text-xl font-semibold tabular-nums text-[#fffdd1] transition-colors duration-300 hover:bg-[#e5c77c]/25"
+          >
+            <Phone className="h-5 w-5 text-[#e5c77c]" aria-hidden />
+            {PROMISE_TEL_DISPLAY}
+          </a>
         </div>
       </div>
 
-      {/* RIB : une ligne par champ demandé par les applications bancaires */}
-      <div id="rib" className={`${card} mt-4 scroll-mt-6`}>
+      {/* 3. Virement : une ligne par champ demandé par les applications bancaires */}
+      <div id="rib" className={`${card} scroll-mt-6`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-[#e9c6e6]">Coordonnées pour le virement</h3>
+          <p className={eyebrow}>
+            <Landmark className="h-4 w-4" aria-hidden /> Virement · RIB
+          </p>
           <CopyButton text={ALL} label="toutes les coordonnées">Tout copier</CopyButton>
         </div>
-        <dl className="mt-4 divide-y divide-[#fffdd1]/10">
+        <dl className="mt-3 divide-y divide-[#fffdd1]/10">
           {RIB.map((r) => (
-            <div key={r.key} className="flex items-center justify-between gap-3 py-3">
+            <div key={r.key} className="flex items-center justify-between gap-3 py-2.5">
               <div className="min-w-0">
                 <dt className="font-sans text-xs uppercase tracking-[0.16em] text-[#fffdd1]/55">{r.label}</dt>
                 <dd className="mt-0.5 break-words font-sans text-base font-semibold tabular-nums text-[#fffdd1] sm:text-lg">
@@ -114,7 +126,7 @@ export function WaysToGive() {
             </div>
           ))}
         </dl>
-        <p className="mt-3 font-sans text-xs text-[#fffdd1]/60">
+        <p className="mt-2 font-sans text-xs text-[#fffdd1]/60">
           Pour recevoir votre reçu fiscal, ajoutez vos nom et prénom à la suite du motif.
         </p>
       </div>
