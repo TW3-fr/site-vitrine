@@ -102,7 +102,7 @@ export function LiveTotal() {
         </span>
         Déjà réunis · en direct
       </p>
-      <p className="mt-2 font-serif text-5xl tabular-nums leading-none text-[#fffdd1] sm:text-7xl">
+      <p className="mt-2 font-sans text-5xl font-bold tabular-nums tracking-tight leading-none text-[#fffdd1] sm:text-7xl">
         {sums === null ? '…' : eur(total)}
       </p>
 
@@ -110,7 +110,7 @@ export function LiveTotal() {
         <p className="mt-3 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-[#e5c77c]/60 bg-[#e5c77c]/15 px-4 py-1.5 font-sans text-sm font-semibold text-[#fffdd1]">
           <Check className="h-4 w-4 text-[#e5c77c]" aria-hidden />
           Premier palier de {eur(goal)} atteint
-          <span className="font-normal text-[#fffdd1]/75">· cap sur les paliers bonus</span>
+          <span className="font-medium text-[#fffdd1]/85">· cap sur les paliers bonus</span>
         </p>
       )}
 
@@ -161,7 +161,7 @@ export function LiveTotal() {
       </div>
 
       {/* Dons / promesses */}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-sans text-sm text-[#fffdd1]/80">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-sans text-sm font-medium text-[#fffdd1]/90">
         <span className="inline-flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#e5c77c] to-[#fffdd1]" aria-hidden />
           Dons reçus <b className="tabular-nums text-[#fffdd1]">{sums ? eur(sums.dons) : '…'}</b>
@@ -178,7 +178,7 @@ export function LiveTotal() {
       </div>
 
       {bonusMode && (
-        <div className="mt-2 font-sans text-sm text-[#fffdd1]/75">
+        <div className="mt-2 font-sans text-sm font-medium text-[#fffdd1]/90">
           {reached.length > 0 && (
             <p>
               <span className="text-[#e5c77c]">✓ Palier bonus atteint :</span> {reached.map((b) => b.nom).join(' · ')}

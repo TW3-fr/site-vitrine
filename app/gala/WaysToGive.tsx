@@ -4,8 +4,8 @@ import { useState } from 'react'
 import { ArrowRight, Check, Copy, Globe, HandHeart, Landmark, MessageSquareText } from 'lucide-react'
 
 const DONATION_URL = 'https://www.helloasso.com/associations/ta3alamawa3alama/collectes/maison-etudiante'
-const PROMISE_TEL = '+33783193320'
-const PROMISE_TEL_DISPLAY = '07 83 19 33 20'
+const PROMISE_TEL = '+33781828266'
+const PROMISE_TEL_DISPLAY = '07 81 82 82 66'
 // SMS pré-rempli ; « ?&body= » fonctionne à la fois sur iPhone et Android
 const PROMISE_SMS = `sms:${PROMISE_TEL}?&body=${encodeURIComponent(
   'Bonjour, je souhaite faire une promesse de don pour l\'Escale.\nNom :\nPrénom :\nMontant :',
@@ -78,7 +78,7 @@ export function WaysToGive() {
             <Globe className="h-4 w-4" aria-hidden /> En ligne · HelloAsso
           </p>
           <h2 className="mt-2 font-sans text-xl font-semibold text-[#fffdd1]">Par carte, en quelques clics</h2>
-          <p className="mt-1 font-sans text-sm text-[#fffdd1]/75">Pour tous les montants.</p>
+          <p className="mt-1 font-sans text-sm font-medium text-[#fffdd1]/90">Pour tous les montants.</p>
           <a
             href={DONATION_URL}
             target="_blank"
@@ -88,7 +88,7 @@ export function WaysToGive() {
             Donner sur HelloAsso
             <ArrowRight className="h-5 w-5 transition-transform duration-500 ease-out group-hover:translate-x-1" aria-hidden />
           </a>
-          <p className="mt-3 font-sans text-sm text-[#fffdd1]/75">
+          <p className="mt-3 font-sans text-sm font-medium text-[#fffdd1]/90">
             Reçu fiscal automatique. Un don de 100&nbsp;€ vous revient à 34&nbsp;€ après réduction d&apos;impôt.
           </p>
         </div>
@@ -102,7 +102,7 @@ export function WaysToGive() {
           <span className="mt-2 inline-flex items-center rounded-full border border-[#e5c77c]/60 bg-[#e5c77c]/15 px-3 py-1 font-sans text-xs font-semibold text-[#fffdd1]">
             Réservé aux dons de plus de 10&nbsp;000&nbsp;€
           </span>
-          <p className="mt-2 font-sans text-sm text-[#fffdd1]/75">
+          <p className="mt-2 font-sans text-sm font-medium text-[#fffdd1]/90">
             Envoyez-nous un SMS en précisant vos <strong className="font-semibold text-[#fffdd1]">nom, prénom et le montant</strong> que vous souhaitez donner.
           </p>
           <a
@@ -139,7 +139,7 @@ export function WaysToGive() {
             </div>
           ))}
         </dl>
-        <p className="mt-2 font-sans text-xs text-[#fffdd1]/60">
+        <p className="mt-2 font-sans text-xs font-medium text-[#fffdd1]/75">
           Pour recevoir votre reçu fiscal, ajoutez vos nom et prénom à la suite du motif.
         </p>
       </div>
