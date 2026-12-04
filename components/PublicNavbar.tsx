@@ -38,6 +38,7 @@ export function PublicNavbar({ currentPage = 'home', theme = 'light' }: { curren
       ]
     },
     { href: '/rejoindre', label: 'Candidater', id: 'rejoindre' },
+    { href: '/bourses', label: 'Bourses', id: 'bourses' },
     { href: '/evenements', label: 'Événements', id: 'evenements' },
     { href: '/faq', label: 'FAQ', id: 'faq' },
     { href: '/contact', label: 'Contact', id: 'contact' },
